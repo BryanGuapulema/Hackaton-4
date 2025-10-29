@@ -57,6 +57,8 @@ GROUP BY DATE_TRUNC('month', transaction_date);
 
 -- Vista por método de pago: v_sales_by_payment_method
 ---- Propósito: comparar el uso de medios de pago y su impacto en ventas.
+DROP VIEW IF EXISTS demo_retail_v.v_sales_by_payment_method;
+
 CREATE VIEW demo_retail_v.v_sales_by_payment_method AS
 SELECT
   payment_method,
@@ -70,6 +72,7 @@ ORDER BY total_sales DESC;
 
 -- Vista por ubicación: v_sales_by_location
 ---- Propósito: comparar desempeño entre ventas Online y In-store.
+DROP VIEW IF EXISTS demo_retail_v.v_sales_by_location;
 CREATE VIEW demo_retail_v.v_sales_by_location AS
 SELECT
   location,
@@ -83,6 +86,7 @@ ORDER BY total_sales DESC;
 
 -- Vista general de KPIs: v_kpi_overview
 ---- Propósito: mostrar indicadores globales de la base.
+DROP VIEW IF EXISTS demo_retail_v.v_kpi_overview;
 CREATE VIEW demo_retail_v.v_kpi_overview AS
 SELECT
   COUNT(DISTINCT transaction_id) AS total_transactions,
